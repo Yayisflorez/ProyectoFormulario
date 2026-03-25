@@ -1,18 +1,14 @@
 <?php
-session_start();
-// session_destroy();
+$mensaje = "";
+$tipo = "";
+$errores = $_GET["errores"] ?? [];
+$datos = $_GET["datos"] ?? [];
 
-$mensaje = $_SESSION["mensaje"] ?? "";
-$tipo = $_SESSION["tipo"] ?? "";
-$errores = $_SESSION["errores"] ?? [];
-$datos = $_SESSION["datos"] ?? [];
-$usuario = $_SESSION["usuario"] ?? null;
-
-
-// LIMPIAR SESIÓN (IMPORTANTE)
-unset($_SESSION["mensaje"], $_SESSION["tipo"], $_SESSION["errores"], $_SESSION["datos"]);
+if (isset($_GET["mensaje"])) {
+    $mensaje = $_GET["mensaje"];
+    $tipo = $_GET["tipo"];
+}
 ?>
-
 
 <!DOCTYPE html>
 <html lang="es">
@@ -29,9 +25,7 @@ unset($_SESSION["mensaje"], $_SESSION["tipo"], $_SESSION["errores"], $_SESSION["
 <body>
 
 <!-- BOTÓN ARRIBA DERECHA -->
-<form action="logout.php" method="POST" class="cerrar-superior">
-    <button type="submit">Cerrar sesión</button>
-</form>
+
 
 <div class="contenedor">
 
